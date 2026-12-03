@@ -57,6 +57,8 @@ window.TRANSLATIONS = {
       "Agente multiplataforma e servidor central de telemetria de disco para Windows e Linux, com coleta periódica, API de ingestão e alertas de capacidade.",
     "p.odr.desc":
       "Sistema backend orientado a objetos e CLI para gerenciamento de fichas e campanhas de RPG, com autenticação de usuários e persistência.",
+    "p.abaddon.desc":
+      "Bot de Discord para mesas de RPG, em produção: rolagem de dados no chat, ordem de jogada em painel interativo e personagens por jogador. Arquitetura em camadas e mais de 1.500 testes.",
     "p.portfolio.desc":
       "Este portfólio: HTML5, CSS3 moderno e Vanilla JS, mobile-first, bilíngue (PT/EN), com cards 3D, filtros animados e zero frameworks.",
     "p.net.desc":
@@ -162,6 +164,8 @@ window.TRANSLATIONS = {
       "Cross-platform agent and central disk telemetry server for Windows and Linux, with periodic collection, an ingestion API and capacity alerts.",
     "p.odr.desc":
       "Object-oriented backend system and CLI for managing RPG character sheets and campaigns, with user authentication and persistence.",
+    "p.abaddon.desc":
+      "Discord bot for tabletop RPG sessions, live in production: dice rolls in chat, an interactive turn-order panel and per-player characters. Layered architecture and over 1,500 tests.",
     "p.portfolio.desc":
       "This portfolio: HTML5, modern CSS3 and Vanilla JS, mobile-first, bilingual (PT/EN), with 3D cards, animated filters and zero frameworks.",
     "p.net.desc":
