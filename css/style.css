@@ -1716,6 +1716,15 @@ html:not(.js) .pv-bar {
   display: none;
 }
 
+/* Com muitos filtros, a fileira não cabe em uma linha: no desktop ela quebra em
+   linhas; no celular continua rolando de lado. */
+@media (min-width: 680px) {
+  .filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
 .filter {
   flex-shrink: 0;
   height: 36px;
