@@ -59,6 +59,8 @@ window.TRANSLATIONS = {
       "Sistema backend orientado a objetos e CLI para gerenciamento de fichas e campanhas de RPG, com autenticação de usuários e persistência.",
     "p.abaddon.desc":
       "Bot de Discord para mesas de RPG, em produção: rolagem de dados no chat, ordem de jogada em painel interativo e personagens por jogador. Arquitetura em camadas e mais de 1.500 testes.",
+    "p.kos.desc":
+      "Fichas online para o RPG Kids on Bikes, em produção: ficha completa com retrato, dados e tokens, mesas com código de convite, visão do mestre e painel de administrador. API em FastAPI, SPA em React e mais de 460 testes.",
     "p.portfolio.desc":
       "Este portfólio: HTML5, CSS3 moderno e Vanilla JS, mobile-first, bilíngue (PT/EN), com cards 3D, filtros animados e zero frameworks.",
     "p.net.desc":
@@ -166,6 +168,8 @@ window.TRANSLATIONS = {
       "Object-oriented backend system and CLI for managing RPG character sheets and campaigns, with user authentication and persistence.",
     "p.abaddon.desc":
       "Discord bot for tabletop RPG sessions, live in production: dice rolls in chat, an interactive turn-order panel and per-player characters. Layered architecture and over 1,500 tests.",
+    "p.kos.desc":
+      "Online character sheets for the Kids on Bikes tabletop RPG, live in production: full sheets with portrait, dice and tokens, invite-code campaigns, a GM view and an admin panel. FastAPI API, React SPA and over 460 tests.",
     "p.portfolio.desc":
       "This portfolio: HTML5, modern CSS3 and Vanilla JS, mobile-first, bilingual (PT/EN), with 3D cards, animated filters and zero frameworks.",
     "p.net.desc":
