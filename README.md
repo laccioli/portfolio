@@ -2,7 +2,7 @@
 
 > Portfólio profissional moderno focado em **Backend, Infraestrutura & IA Aplicada**, desenvolvido com foco em alta performance, estética dev/cyberpunk refinada e acessibilidade.
 
-🔗 **Preview ao vivo:** [https://laccioli.github.io/portfolio/](https://laccioli.github.io/portfolio/)
+🔗 **Preview ao vivo:** [https://leonardoduailibi.com.br](https://leonardoduailibi.com.br)
 
 ---
 
@@ -63,6 +63,7 @@ portfolio/
 ├── js/
 │   ├── script.js              # Lógica interativa (3D tilt, filtros, copy, observers)
 │   └── translations.js        # Dicionário completo de traduções (PT / EN)
+├── CNAME                      # Domínio próprio usado pelo GitHub Pages
 ├── index.html                 # Página principal (Hero, Stack, Projetos em destaque, Sobre, Contato)
 ├── projetos.html              # Galeria completa de projetos com filtros dinâmicos
 └── README.md                  # Documentação do projeto
@@ -93,7 +94,7 @@ Utilize a extensão **Live Server** e clique em *"Go Live"* no canto inferior di
 
 ## 🌐 Deploy no GitHub Pages
 
-O projeto foi configurado com **caminhos estritamente relativos (`./...`)**, garantindo compatibilidade tanto em domínios customizados quanto em subpastas de repositórios do GitHub Pages (`https://laccioli.github.io/portfolio/`).
+O projeto foi configurado com **caminhos estritamente relativos (`./...`)**, garantindo compatibilidade tanto em domínios customizados quanto em subpastas de repositórios do GitHub Pages. O site é publicado no domínio próprio `https://leonardoduailibi.com.br`, definido no arquivo `CNAME` da raiz; o endereço antigo (`https://laccioli.github.io/portfolio/`) redireciona para ele.
 
 Para fazer o deploy:
 1. Envie os arquivos para a branch principal (`main`) do repositório no GitHub:
@@ -105,6 +106,7 @@ Para fazer o deploy:
 2. No repositório no GitHub, acesse **Settings** > **Pages**.
 3. Em **Build and deployment**, selecione a branch `main` e a pasta `/ (root)`.
 4. Salve e aguarde a publicação automática.
+5. Em **Custom domain**, confirme `leonardoduailibi.com.br` e marque **Enforce HTTPS** assim que o certificado for emitido.
 
 ---
 
