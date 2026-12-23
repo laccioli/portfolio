@@ -1655,6 +1655,75 @@ html:not(.js) .pv-bar {
 }
 
 /* =========================================================
+   PROGRESSO DO SCROLL + VOLTAR AO TOPO
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 150;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 255, 102, 0.5);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.to-top {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(14, 17, 19, 0.9);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.2s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.to-top:focus-visible {
+  border-radius: 12px;
+}
+
+.to-top svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  transition: transform 0.25s var(--ease);
+}
+
+.to-top:hover {
+  border-color: rgba(0, 255, 102, 0.45);
+  box-shadow: 0 0 22px -6px rgba(0, 255, 102, 0.6);
+}
+
+.to-top:hover svg {
+  transform: translateY(-3px);
+}
+
+/* Reserva o canto do botão fixo para ele não cobrir o fim do rodapé */
+.footer__bottom {
+  padding-right: 3.5rem;
+}
+
+@media (min-width: 820px) {
+  .to-top {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .footer__bottom {
+    padding-right: 0;
+  }
+}
+
+/* =========================================================
    PÁGINA DE PROJETOS
    ========================================================= */
 .page-hero {

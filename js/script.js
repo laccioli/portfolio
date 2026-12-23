@@ -121,6 +121,24 @@
     });
   }
 
+  /* Faixa de progresso do scroll + botão de voltar ao topo */
+  const progress = $(".scroll-progress");
+  if (progress) {
+    const updateProgress = () => {
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      progress.style.setProperty("--progress", ratio);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    // a altura da página muda com os filtros e a troca de idioma
+    if ("ResizeObserver" in window) new ResizeObserver(updateProgress).observe(document.body);
+  }
+
+  const toTop = $(".to-top");
+  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
+
   /* Link ativo conforme a seção visível (index) */
   const sections = $$("main section[id]");
   const navLinks = $$("[data-nav]");

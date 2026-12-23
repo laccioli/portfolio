@@ -23,6 +23,7 @@ window.TRANSLATIONS = {
     "nav.langPt": "Mudar idioma para Português",
     "nav.langEn": "Mudar idioma para Inglês",
     "nav.skip": "Pular para o conteúdo",
+    "nav.top": "Voltar ao topo",
 
     /* ---------- Hero ---------- */
     "hero.tag": "Backend, Infra & Applied AI",
@@ -135,6 +136,7 @@ window.TRANSLATIONS = {
     "nav.langPt": "Switch language to Portuguese",
     "nav.langEn": "Switch language to English",
     "nav.skip": "Skip to content",
+    "nav.top": "Back to top",
 
     /* ---------- Hero ---------- */
     "hero.tag": "Backend, Infra & Applied AI",
