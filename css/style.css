@@ -1899,21 +1899,11 @@ html:not(.js) .pv-bar {
 }
 
 /* =========================================================
-   PROGRESSO DO SCROLL + VOLTAR AO TOPO
+   STEPS DO SCROLL
    ========================================================= */
-.scroll-progress {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 150;
-  height: 3px;
-  background: var(--accent);
-  box-shadow: 0 0 12px rgba(0, 255, 102, 0.5);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
-  pointer-events: none;
-}
-
-.to-top {
+/* Cápsula com um traço por seção.
+   Telas estreitas: deitada, embaixo, no centro. A partir de 820px: em pé, na lateral. */
+.steps {
   position: fixed;
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   left: 50%;
@@ -1930,41 +1920,139 @@ html:not(.js) .pv-bar {
   transition: border-color 0.25s var(--ease);
 }
 
-.to-top:focus-visible {
-  border-radius: 12px;
+.steps[hidden] {
+  display: none;
 }
 
-.to-top svg {
-  width: 18px;
-  height: 18px;
+/* o respiro em volta do traço também é área de toque */
+.steps__item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 13px 4px;
+  -webkit-tap-highlight-color: transparent;
+  transition: padding 0.3s var(--ease);
+}
+
+.steps__bar {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  transition: width 0.4s var(--ease), height 0.4s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.steps__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+  transition: transform 0.12s ease-out, opacity 0.3s var(--ease);
+}
+
+/* seções já lidas ficam num verde apagado */
+.steps__item.is-done .steps__bar::after {
+  opacity: 0.4;
+}
+
+.steps__item[aria-current] .steps__bar {
+  width: 48px;
+  box-shadow: 0 0 12px -1px rgba(0, 255, 102, 0.45);
+}
+
+.steps__label {
+  max-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.35s var(--ease), margin 0.35s var(--ease), opacity 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.steps__item[aria-current] .steps__label {
   color: var(--accent);
-  transition: transform 0.25s var(--ease);
 }
 
-.to-top:hover {
-  border-color: rgba(0, 255, 102, 0.45);
-  box-shadow: 0 0 22px -6px rgba(0, 255, 102, 0.6);
-}
-
-.to-top:hover svg {
-  transform: translateY(-3px);
-}
-
-/* Reserva o canto do botão fixo para ele não cobrir o fim do rodapé */
-.footer__bottom {
-  padding-right: 3.5rem;
-}
-
-@media (min-width: 820px) {
-  .to-top {
-    right: 1.5rem;
-    bottom: 1.5rem;
+/* espaço para a cápsula não cobrir o fim do rodapé */
+@media (max-width: 819.98px) {
+  .footer {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
-@media (min-width: 1440px) {
-  .footer__bottom {
-    padding-right: 0;
+@media (min-width: 820px) {
+  .steps {
+    top: 50%;
+    right: 4px;
+    bottom: auto;
+    left: auto;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 16px;
+    transform: translateY(-50%);
+  }
+
+  .steps__item {
+    padding: 2px 0;
+  }
+
+  .steps__bar {
+    width: 6px;
+    height: 10px;
+  }
+
+  .steps__item[aria-current] .steps__bar {
+    width: 6px;
+    height: 36px;
+  }
+
+  .steps__bar::after {
+    transform: scaleY(var(--fill, 0));
+    transform-origin: top;
+  }
+
+  /* navegação por teclado abre a cápsula e mostra os nomes */
+  .steps:has(:focus-visible) .steps__label {
+    max-width: 9rem;
+    margin: 0 0.8rem 0 0.3rem;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .steps {
+    right: 1.25rem;
+  }
+}
+
+/* no mouse, abre e mostra os nomes */
+@media (min-width: 820px) and (hover: hover) {
+  .steps:hover {
+    border-color: rgba(0, 255, 102, 0.35);
+    background: rgba(14, 17, 19, 0.94);
+  }
+
+  .steps:hover .steps__item {
+    padding-block: 6px;
+  }
+
+  .steps:hover .steps__label {
+    max-width: 9rem;
+    margin: 0 0.8rem 0 0.3rem;
+    opacity: 1;
+  }
+
+  .steps__item:hover .steps__label {
+    color: var(--text);
   }
 }
 

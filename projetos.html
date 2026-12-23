@@ -90,7 +90,7 @@
 
   <main id="conteudo">
     <!-- =================== PAGE HERO =================== -->
-    <div class="page-hero">
+    <div class="page-hero" id="topo" data-step="steps.top">
       <div class="container">
         <span class="hero__tag reveal" data-i18n="page.label">// todos os projetos</span>
         <h1 class="page-hero__title reveal" style="--delay: 80ms" data-i18n="page.title">Projetos.</h1>
@@ -120,7 +120,7 @@
         <a href="https://github.com/laccioli" target="_blank" rel="noopener noreferrer" class="accent"><span data-i18n="page.more">Mais no GitHub</span> ↗</a>
       </div>
 
-      <div class="projects-grid">
+      <div class="projects-grid" id="lista" data-step="nav.projects">
         <!-- 1) OpsPulse Agent -->
         <div class="card-wrap reveal" data-tags="python fastapi ai docker infra">
           <article class="card" data-tilt>
@@ -452,7 +452,7 @@
   </main>
 
   <!-- =================== FOOTER =================== -->
-  <footer class="footer">
+  <footer class="footer" id="contato" data-step="steps.contact">
     <div class="container">
       <div class="footer__top">
         <div class="reveal">
@@ -480,14 +480,11 @@
     </div>
   </footer>
 
-  <!-- =================== PROGRESSO + TOPO =================== -->
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <button class="to-top" type="button" data-i18n-attr="aria-label:nav.top" aria-label="Voltar ao topo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
-  <script src="./js/projects.js" defer></script>
-  </button>
+  <!-- =================== STEPS DO SCROLL =================== -->
+  <nav class="steps" data-i18n-attr="aria-label:steps.aria" aria-label="Seções da página"></nav>
 
   <script src="./js/translations.js" defer></script>
+  <script src="./js/projects.js" defer></script>
   <script src="./js/script.js" defer></script>
 </body>
 </html>

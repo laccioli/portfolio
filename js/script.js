@@ -121,23 +121,64 @@
     });
   }
 
-  /* Faixa de progresso do scroll + botão de voltar ao topo */
-  const progress = $(".scroll-progress");
-  if (progress) {
-    const updateProgress = () => {
-      const max = doc.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-      progress.style.setProperty("--progress", ratio);
+  /* Steps do scroll: um traço por seção; o da seção atual estica e enche */
+  const steps = $(".steps");
+  const stepTargets = $$("[data-step]");
+
+  if (steps && stepTargets.length > 1) {
+    const stepLinks = stepTargets.map((target) => {
+      const a = document.createElement("a");
+      a.className = "steps__item";
+      a.href = `#${target.id}`;
+      a.innerHTML = `<span class="steps__label" data-i18n="${target.dataset.step}"></span><span class="steps__bar" aria-hidden="true"></span>`;
+      a.firstElementChild.textContent = t(target.dataset.step);
+      steps.appendChild(a);
+      return a;
+    });
+
+    const MIN_GAP = 140; // trecho mínimo de scroll de cada step
+    let starts = [];
+    let max = 0;
+
+    const updateSteps = () => {
+      const y = Math.min(Math.max(window.scrollY, 0), max);
+      let active = 0;
+      starts.forEach((start, i) => {
+        if (y >= start - 2) active = i;
+      });
+
+      stepLinks.forEach((a, i) => {
+        const end = i < starts.length - 1 ? starts[i + 1] : max;
+        const inside = Math.min(Math.max((y - starts[i]) / (end - starts[i]), 0.1), 1);
+        a.style.setProperty("--fill", i < active ? 1 : i === active ? inside : 0);
+        a.classList.toggle("is-done", i < active);
+        if (i === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
     };
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+
+    // Ponto do scroll em que cada seção começa; o último step termina no fim da página
+    const measure = () => {
+      max = Math.max(doc.scrollHeight - window.innerHeight, 0);
+      steps.hidden = max < MIN_GAP * stepTargets.length;
+      if (steps.hidden) return;
+      const offset = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
+      starts = stepTargets.map((el) => el.getBoundingClientRect().top + window.scrollY - offset);
+      starts[0] = 0;
+      let limit = max;
+      for (let i = starts.length - 1; i > 0; i--) {
+        starts[i] = Math.min(starts[i], limit - MIN_GAP);
+        limit = starts[i];
+      }
+      updateSteps();
+    };
+
+    measure();
+    window.addEventListener("scroll", () => !steps.hidden && updateSteps(), { passive: true });
+    window.addEventListener("resize", measure);
     // a altura da página muda com os filtros e a troca de idioma
     if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
   }
-
-  const toTop = $(".to-top");
-  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 
   /* Link ativo conforme a seção visível (index) */
   const sections = $$("main section[id]");
@@ -415,7 +456,6 @@
       updateCount(n);
     });
   }
-})();
 
   /* =======================================================
      8. Modal de projeto (dados em js/projects.js)
@@ -551,3 +591,4 @@
       document.body.style.paddingRight = "";
     });
   }
+})();

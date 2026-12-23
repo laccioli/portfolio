@@ -23,7 +23,9 @@ window.TRANSLATIONS = {
     "nav.langPt": "Mudar idioma para Português",
     "nav.langEn": "Mudar idioma para Inglês",
     "nav.skip": "Pular para o conteúdo",
-    "nav.top": "Voltar ao topo",
+    "steps.aria": "Seções da página",
+    "steps.top": "Topo",
+    "steps.contact": "Contato",
 
     /* ---------- Hero ---------- */
     "hero.tag": "Backend, Infra & Applied AI",
@@ -49,14 +51,14 @@ window.TRANSLATIONS = {
     "projects.subtitle":
       "Ferramentas de backend, observabilidade e IA — projetadas para rodar em produção, não só em demo.",
     "projects.repo": "Ver repositório",
-    "projects.viewAll": "Ver todos os projetos",
-
     "projects.details": "Ver detalhes",
     "modal.site": "Abrir site",
     "modal.close": "Fechar",
     "modal.prev": "Print anterior",
     "modal.next": "Próximo print",
     "modal.shot": "Print do projeto",
+    "projects.viewAll": "Ver todos os projetos",
+
     /* ---------- Descrições de projetos ---------- */
     "p.opspulse.desc":
       "Agente de diagnóstico SRE e triagem de incidentes com IA. Coleta sinais, correlaciona logs e sugere causa raiz e próximos passos usando Gemini.",
@@ -142,7 +144,9 @@ window.TRANSLATIONS = {
     "nav.langPt": "Switch language to Portuguese",
     "nav.langEn": "Switch language to English",
     "nav.skip": "Skip to content",
-    "nav.top": "Back to top",
+    "steps.aria": "Page sections",
+    "steps.top": "Top",
+    "steps.contact": "Contact",
 
     /* ---------- Hero ---------- */
     "hero.tag": "Backend, Infra & Applied AI",
@@ -168,16 +172,16 @@ window.TRANSLATIONS = {
     "projects.subtitle":
       "Backend, observability and AI tools — designed to run in production, not just in a demo.",
     "projects.repo": "View repository",
-    "projects.viewAll": "View all projects",
-
-    /* ---------- Project descriptions ---------- */
-    "p.opspulse.desc":
     "projects.details": "View details",
     "modal.site": "Open website",
     "modal.close": "Close",
     "modal.prev": "Previous screenshot",
     "modal.next": "Next screenshot",
     "modal.shot": "Project screenshot",
+    "projects.viewAll": "View all projects",
+
+    /* ---------- Project descriptions ---------- */
+    "p.opspulse.desc":
       "AI-powered SRE diagnostics and incident triage agent. Collects signals, correlates logs and suggests root cause and next steps using Gemini.",
     "p.disk.desc":
       "Cross-platform agent and central disk telemetry server for Windows and Linux, with periodic collection, an ingestion API and capacity alerts.",
