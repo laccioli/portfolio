@@ -51,6 +51,12 @@ window.TRANSLATIONS = {
     "projects.repo": "Ver repositório",
     "projects.viewAll": "Ver todos os projetos",
 
+    "projects.details": "Ver detalhes",
+    "modal.site": "Abrir site",
+    "modal.close": "Fechar",
+    "modal.prev": "Print anterior",
+    "modal.next": "Próximo print",
+    "modal.shot": "Print do projeto",
     /* ---------- Descrições de projetos ---------- */
     "p.opspulse.desc":
       "Agente de diagnóstico SRE e triagem de incidentes com IA. Coleta sinais, correlaciona logs e sugere causa raiz e próximos passos usando Gemini.",
@@ -166,6 +172,12 @@ window.TRANSLATIONS = {
 
     /* ---------- Project descriptions ---------- */
     "p.opspulse.desc":
+    "projects.details": "View details",
+    "modal.site": "Open website",
+    "modal.close": "Close",
+    "modal.prev": "Previous screenshot",
+    "modal.next": "Next screenshot",
+    "modal.shot": "Project screenshot",
       "AI-powered SRE diagnostics and incident triage agent. Collects signals, correlates logs and suggests root cause and next steps using Gemini.",
     "p.disk.desc":
       "Cross-platform agent and central disk telemetry server for Windows and Linux, with periodic collection, an ingestion API and capacity alerts.",

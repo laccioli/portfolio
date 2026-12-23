@@ -133,7 +133,7 @@
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
     // a altura da página muda com os filtros e a troca de idioma
-    if ("ResizeObserver" in window) new ResizeObserver(updateProgress).observe(document.body);
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
   }
 
   const toTop = $(".to-top");
@@ -416,3 +416,138 @@
     });
   }
 })();
+
+  /* =======================================================
+     8. Modal de projeto (dados em js/projects.js)
+     ======================================================= */
+  const projects = window.PROJECTS || {};
+  const projectBtns = $$(".card__link[data-project]");
+
+  if (projectBtns.length && "HTMLDialogElement" in window) {
+    const chevron = (d) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}" /></svg>`;
+
+    const modal = document.createElement("dialog");
+    modal.className = "modal";
+    modal.setAttribute("aria-labelledby", "modal-title");
+    modal.innerHTML = `
+      <div class="modal__bar">
+        <span class="modal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="modal__close" type="button">${chevron("M6 6l12 12M18 6 6 18")}</button>
+      </div>
+      <div class="modal__scroll">
+        <div class="modal__stage">
+          <div class="modal__view"></div>
+          <button class="modal__nav modal__nav--prev" type="button">${chevron("M15 5l-7 7 7 7")}</button>
+          <button class="modal__nav modal__nav--next" type="button">${chevron("M9 5l7 7-7 7")}</button>
+        </div>
+        <div class="modal__thumbs"></div>
+        <div class="modal__body">
+          <h2 class="modal__title" id="modal-title"></h2>
+          <p class="modal__desc"></p>
+          <ul class="tags"></ul>
+          <div class="modal__actions">
+            <a class="btn btn--primary" data-modal-site target="_blank" rel="noopener noreferrer"><span></span>${chevron("M7 17 17 7M8 7h9v9")}</a>
+            <a class="btn btn--ghost" data-modal-repo target="_blank" rel="noopener noreferrer"><span></span>${chevron("M7 17 17 7M8 7h9v9")}</a>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    const view = $(".modal__view", modal);
+    const thumbs = $(".modal__thumbs", modal);
+    const prev = $(".modal__nav--prev", modal);
+    const next = $(".modal__nav--next", modal);
+    const site = $("[data-modal-site]", modal);
+    const repo = $("[data-modal-repo]", modal);
+    const closeBtn = $(".modal__close", modal);
+    let shots = [];
+    let current = 0;
+
+    const showShot = (index) => {
+      current = (index + shots.length) % shots.length;
+      const img = new Image();
+      img.src = `./assets/img/projetos/${shots[current]}`;
+      img.alt = `${t("modal.shot")} ${$(".modal__title", modal).textContent} (${current + 1})`;
+      // clicar no print abre a imagem em tamanho real
+      const link = document.createElement("a");
+      link.href = img.src;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.appendChild(img);
+      view.replaceChildren(link);
+      $$("button", thumbs).forEach((b, i) => b.setAttribute("aria-current", String(i === current)));
+      const thumb = thumbs.children[current];
+      if (thumb) thumbs.scrollLeft = thumb.offsetLeft - (thumbs.clientWidth - thumb.offsetWidth) / 2;
+    };
+
+    const openModal = (btn) => {
+      const card = btn.closest(".card");
+      const data = projects[btn.dataset.project];
+      if (!card || !data) return;
+
+      $(".modal__title", modal).textContent = $(".card__title", card).textContent;
+      $(".modal__desc", modal).textContent = $(".card__desc", card).textContent;
+      $(".tags", modal).innerHTML = $(".tags", card).innerHTML;
+      closeBtn.setAttribute("aria-label", t("modal.close"));
+      prev.setAttribute("aria-label", t("modal.prev"));
+      next.setAttribute("aria-label", t("modal.next"));
+
+      site.hidden = !data.site;
+      if (data.site) site.href = data.site;
+      $("span", site).textContent = t("modal.site");
+      repo.href = data.repo || "https://github.com/laccioli";
+      $("span", repo).textContent = t(data.repo ? "projects.repo" : "page.more");
+
+      shots = data.shots;
+      const many = shots.length > 1;
+      prev.hidden = next.hidden = thumbs.hidden = !many;
+      thumbs.replaceChildren(
+        ...(many ? shots : []).map((file, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", `${t("modal.shot")} ${i + 1}`);
+          b.innerHTML = `<img src="./assets/img/projetos/thumbs/${file}" alt="" width="264" height="148" />`;
+          b.addEventListener("click", () => showShot(i));
+          return b;
+        })
+      );
+
+      if (shots.length) {
+        showShot(0);
+      } else {
+        // sem prints: usa a ilustração do próprio card
+        const preview = $(".card__preview", card).cloneNode(true);
+        preview.classList.add("is-visible");
+        view.replaceChildren(preview);
+      }
+
+      // trava a rolagem da página sem o conteúdo pular
+      document.body.style.paddingRight = `${window.innerWidth - doc.clientWidth}px`;
+      doc.classList.add("has-modal");
+      modal.showModal();
+      $(".modal__scroll", modal).scrollTop = 0;
+      thumbs.scrollLeft = 0;
+    };
+
+    projectBtns.forEach((btn) => btn.addEventListener("click", () => openModal(btn)));
+    prev.addEventListener("click", () => showShot(current - 1));
+    next.addEventListener("click", () => showShot(current + 1));
+    closeBtn.addEventListener("click", () => modal.close());
+
+    // clique fora do painel
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    modal.addEventListener("keydown", (e) => {
+      if (shots.length < 2) return;
+      if (e.key === "ArrowLeft") showShot(current - 1);
+      if (e.key === "ArrowRight") showShot(current + 1);
+    });
+
+    modal.addEventListener("close", () => {
+      doc.classList.remove("has-modal");
+      document.body.style.paddingRight = "";
+    });
+  }

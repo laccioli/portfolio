@@ -62,6 +62,7 @@ portfolio/
 │   └── style.css              # Estilos globais, componentes, glassmorphism e temas
 ├── js/
 │   ├── script.js              # Lógica interativa (3D tilt, filtros, copy, observers)
+│   ├── projects.js            # Prints e links exibidos no modal de cada projeto
 │   └── translations.js        # Dicionário completo de traduções (PT / EN)
 ├── CNAME                      # Domínio próprio usado pelo GitHub Pages
 ├── index.html                 # Página principal (Hero, Stack, Projetos em destaque, Sobre, Contato)
