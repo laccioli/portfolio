@@ -912,7 +912,7 @@ ul {
 .stack__track {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  animation: marquee 82s linear infinite;
   will-change: transform;
 }
 
