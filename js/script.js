@@ -509,13 +509,7 @@
       const img = new Image();
       img.src = `./assets/img/projetos/${shots[current]}`;
       img.alt = `${t("modal.shot")} ${$(".modal__title", modal).textContent} (${current + 1})`;
-      // clicar no print abre a imagem em tamanho real
-      const link = document.createElement("a");
-      link.href = img.src;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.appendChild(img);
-      view.replaceChildren(link);
+      view.replaceChildren(img);
       $$("button", thumbs).forEach((b, i) => b.setAttribute("aria-current", String(i === current)));
       const thumb = thumbs.children[current];
       if (thumb) thumbs.scrollLeft = thumb.offsetLeft - (thumbs.clientWidth - thumb.offsetWidth) / 2;
